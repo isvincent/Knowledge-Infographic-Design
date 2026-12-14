@@ -1,0 +1,142 @@
+/* 介面文字（繁體中文 / English） */
+window.I18N = {
+  'zh-TW': {
+    skip: '跳到編輯區',
+    appName: '知識圖卡 JSON 編輯器',
+    upload: '上傳', loadSample: '範本', newFile: '新檔', save: '儲存 JSON',
+    undo: '復原', redo: '重做', settings: '顯示與操作設定', close: '關閉',
+    projectInfo: '專案資訊', cards: '圖卡', addCard: '新增圖卡',
+    tabPreview: '圖卡預覽', tabOverview: '總覽',
+    copy: '複製', editRaw: '直接編輯', apply: '套用', cancel: '取消', ok: '確定', done: '完成',
+    resetSettings: '恢復預設', dropHere: '放開以載入 JSON 檔',
+    untitled: '未命名',
+
+    // 欄位
+    f_報告名稱: '報告名稱', f_教材: '教材', f_主要目標: '主要目標', f_延伸目標: '延伸目標',
+    f_總秒數: '總秒數', f_說明: '說明', f_參考資料: '參考資料',
+    f_編號: '編號', f_面向: '面向', f_時間: '時間', f_秒數: '秒數', f_標題: '標題',
+    f_內容: '內容', f_逐字稿: '逐字稿', f_繪圖提示詞: '繪圖提示詞',
+    h_總秒數: '各卡秒數合計：{sum} 秒',
+    h_逐字稿: '{n} 字・約需 {s} 秒（每秒 {r} 字）',
+    h_內容: '{n} 字',
+    h_時間: '依秒數自動推算：{v}',
+
+    // 編輯區
+    metaTitle: '專案資訊', metaDesc: '整份圖卡腳本的基本設定。',
+    heroKicker: '12 張知識圖卡・AI 繪圖腳本',
+    sec_basic: '基本資料', sec_goals: 'SDGs 目標', sec_timing: '時間與說明', sec_tools: '批次工具',
+    sec_cardBasic: '基本設定', sec_text: '文字內容', sec_art: 'AI 繪圖',
+    cardTitle: '第 {n} 張圖卡', prevCard: '上一張', nextCard: '下一張',
+    moveUp: '上移', moveDown: '下移', duplicate: '複製此卡', remove: '刪除此卡',
+    addRef: '新增參考資料', removeRef: '移除',
+    autoSum: '帶入合計', autoTime: '自動推算',
+    recalcAll: '重算全部時間軸', recalcDone: '已依秒數重算所有圖卡的時間',
+    insertPhrase: '插入片語', openList: '開啟選單',
+    copyPrompt: '複製提示詞', copyAllPrompts: '複製全部提示詞',
+    builder: '提示詞建構器', builderHint: '分段編輯，會即時組合成上方提示詞；直接改上方文字也會回填到這裡。',
+    b_spec: '畫面規格', b_style: '視覺風格', b_character: '主角設定', b_titleLine: '標題排版（{標題}、{頁碼} 會自動代入）',
+    b_scene: '畫面場景', b_labels: '圖中標示（用全形豎線「｜」分組）', b_note: '加註', b_rules: '排版規範',
+    applyShared: '將「規格／風格／主角／標題排版／規範」套用到全部圖卡',
+    appliedShared: '已套用到 {n} 張圖卡',
+    syncPrompt: '修改標題或編號時，自動同步提示詞中的標題與頁碼',
+
+    // 狀態與提示
+    saved: '已自動儲存草稿', downloaded: '已下載 {name}', copied: '已複製到剪貼簿',
+    loaded: '已載入 {name}', loadFail: '無法讀取：{msg}', notJson: '這不是有效的 JSON 檔',
+    confirmNew: '要建立新的空白檔案嗎？目前未下載的修改將會被取代。',
+    confirmSample: '要載入範本嗎？目前未下載的修改將會被取代。',
+    confirmRemove: '確定刪除「{t}」這張圖卡？',
+    confirmApplyShared: '要把這張圖卡的共用提示詞設定套用到其他所有圖卡嗎？',
+    jsonApplied: 'JSON 已套用', restored: '已還原上次的草稿',
+    undone: '已復原', redone: '已重做', nothing: '沒有可以復原的步驟',
+
+    // 統計
+    st_cards: '圖卡數', st_secs: '秒數合計', st_target: '目標總秒數',
+    warn_count: '建議為 12 張圖卡（目前 {n} 張）',
+    warn_sum: '各卡秒數合計 {sum} 秒 ≠ 總秒數 {total} 秒',
+    warn_empty: '第 {n} 張有空白欄位：{f}',
+    warn_long: '第 {n} 張逐字稿可能超過 {s} 秒',
+    allGood: '檢查通過，可以交給 AI 繪圖了！',
+
+    // 設定
+    s_fullscreen: '全螢幕', s_sound: '音效', s_device: '裝置', s_layout: '版面',
+    s_lang: '語言', s_font: '字體', s_theme: '色系',
+    on: '開啟', off: '關閉', auto: '自動', mobile: '手機', tablet: '平板', desktop: '電腦',
+    portrait: '直式', landscape: '橫式', zh: '繁體中文', en: 'English',
+    small: '縮小', normal: '標準', large: '放大',
+    system: '跟隨系統', light: '亮色', dark: '暗色',
+    s_now: '目前：{v}',
+    fsUnsupported: '此瀏覽器不支援全螢幕',
+
+    // 預覽
+    pv_hypo: '假設情境', overviewHint: '點選任一張即可編輯', noCards: '尚無圖卡',
+    pv_empty: '（尚未填寫）'
+  },
+
+  en: {
+    skip: 'Skip to editor',
+    appName: 'Knowledge Card JSON Editor',
+    upload: 'Upload', loadSample: 'Sample', newFile: 'New', save: 'Save JSON',
+    undo: 'Undo', redo: 'Redo', settings: 'Display & Controls', close: 'Close',
+    projectInfo: 'Project info', cards: 'Cards', addCard: 'Add card',
+    tabPreview: 'Preview', tabOverview: 'Overview',
+    copy: 'Copy', editRaw: 'Edit raw', apply: 'Apply', cancel: 'Cancel', ok: 'OK', done: 'Done',
+    resetSettings: 'Reset', dropHere: 'Drop to load JSON file',
+    untitled: 'Untitled',
+
+    f_報告名稱: 'Report title', f_教材: 'Source material', f_主要目標: 'Primary goal', f_延伸目標: 'Extended goal',
+    f_總秒數: 'Total seconds', f_說明: 'Notes', f_參考資料: 'References',
+    f_編號: 'No.', f_面向: 'Dimension', f_時間: 'Time range', f_秒數: 'Seconds', f_標題: 'Title',
+    f_內容: 'Content', f_逐字稿: 'Script', f_繪圖提示詞: 'Image prompt',
+    h_總秒數: 'Sum of card seconds: {sum}s',
+    h_逐字稿: '{n} chars · about {s}s ({r} chars/s)',
+    h_內容: '{n} chars',
+    h_時間: 'Auto from seconds: {v}',
+
+    metaTitle: 'Project info', metaDesc: 'Basic settings for the whole card script.',
+    heroKicker: '12 knowledge cards · AI drawing script',
+    sec_basic: 'Basics', sec_goals: 'SDG goals', sec_timing: 'Timing & notes', sec_tools: 'Batch tools',
+    sec_cardBasic: 'Settings', sec_text: 'Text', sec_art: 'AI drawing',
+    cardTitle: 'Card {n}', prevCard: 'Previous', nextCard: 'Next',
+    moveUp: 'Move up', moveDown: 'Move down', duplicate: 'Duplicate', remove: 'Delete',
+    addRef: 'Add reference', removeRef: 'Remove',
+    autoSum: 'Use sum', autoTime: 'Auto',
+    recalcAll: 'Recalculate all time ranges', recalcDone: 'All time ranges recalculated from seconds',
+    insertPhrase: 'Insert phrase', openList: 'Open list',
+    copyPrompt: 'Copy prompt', copyAllPrompts: 'Copy all prompts',
+    builder: 'Prompt builder', builderHint: 'Edit by parts; they combine into the prompt above. Editing the prompt text fills these back in.',
+    b_spec: 'Canvas spec', b_style: 'Visual style', b_character: 'Main character', b_titleLine: 'Title layout ({標題} and {頁碼} are filled in)',
+    b_scene: 'Scene', b_labels: 'On-image labels (group with “｜”)', b_note: 'Annotation', b_rules: 'Layout rules',
+    applyShared: 'Apply spec / style / character / title layout / rules to all cards',
+    appliedShared: 'Applied to {n} cards',
+    syncPrompt: 'Keep title and page number in the prompt in sync when they change',
+
+    saved: 'Draft auto-saved', downloaded: 'Downloaded {name}', copied: 'Copied to clipboard',
+    loaded: 'Loaded {name}', loadFail: 'Cannot read: {msg}', notJson: 'Not a valid JSON file',
+    confirmNew: 'Create a new blank file? Changes you have not downloaded will be replaced.',
+    confirmSample: 'Load the sample? Changes you have not downloaded will be replaced.',
+    confirmRemove: 'Delete the card “{t}”?',
+    confirmApplyShared: 'Apply this card’s shared prompt settings to every other card?',
+    jsonApplied: 'JSON applied', restored: 'Restored your last draft',
+    undone: 'Undone', redone: 'Redone', nothing: 'Nothing to undo',
+
+    st_cards: 'Cards', st_secs: 'Seconds', st_target: 'Target',
+    warn_count: '12 cards recommended (now {n})',
+    warn_sum: 'Card seconds add up to {sum}s ≠ total {total}s',
+    warn_empty: 'Card {n} has empty fields: {f}',
+    warn_long: 'Card {n} script may run over {s}s',
+    allGood: 'All checks passed — ready for AI drawing!',
+
+    s_fullscreen: 'Full screen', s_sound: 'Sound', s_device: 'Device', s_layout: 'Layout',
+    s_lang: 'Language', s_font: 'Font size', s_theme: 'Color scheme',
+    on: 'On', off: 'Off', auto: 'Auto', mobile: 'Phone', tablet: 'Tablet', desktop: 'Computer',
+    portrait: 'Portrait', landscape: 'Landscape', zh: '繁體中文', en: 'English',
+    small: 'Smaller', normal: 'Standard', large: 'Larger',
+    system: 'System', light: 'Light', dark: 'Dark',
+    s_now: 'Now: {v}',
+    fsUnsupported: 'Full screen is not supported in this browser',
+
+    pv_hypo: 'Hypothetical', overviewHint: 'Click any card to edit it', noCards: 'No cards yet',
+    pv_empty: '(empty)'
+  }
+};

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-label="知識圖卡插圖">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#ffe3ec"/><stop offset="1" stop-color="#dff3f7"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a65"/><stop offset="1" stop-color="#e2467a"/></linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc6b4"/><stop offset="1" stop-color="#3a7bd5"/></linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#f08a24"/></linearGradient>
+    <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d4fd6"/></linearGradient>
+  </defs>
+  <rect width="640" height="240" rx="24" fill="url(#sky)"/>
+  <!-- 背景色塊 -->
+  <circle cx="70" cy="210" r="90" fill="#ffd25a" opacity=".35"/>
+  <circle cx="600" cy="30" r="80" fill="#3cc6b4" opacity=".25"/>
+  <circle cx="470" cy="230" r="60" fill="#e2467a" opacity=".18"/>
+  <path d="M0 175 C120 140 220 210 340 180 S540 140 640 170 V240 H0Z" fill="#ffffff" opacity=".55"/>
+
+  <!-- 圖卡堆疊 -->
+  <g transform="translate(250 46) rotate(-12)">
+    <rect width="150" height="104" rx="14" fill="url(#c4)"/>
+  </g>
+  <g transform="translate(270 40) rotate(-4)">
+    <rect width="150" height="104" rx="14" fill="url(#c2)"/>
+  </g>
+  <g transform="translate(292 50) rotate(6)">
+    <rect width="156" height="110" rx="14" fill="#fffdf8" stroke="#1d2a44" stroke-width="4"/>
+    <rect x="16" y="16" width="78" height="12" rx="6" fill="#1d2a44"/>
+    <rect x="122" y="14" width="20" height="10" rx="5" fill="#e2467a"/>
+    <rect x="16" y="40" width="120" height="8" rx="4" fill="#ffd25a"/>
+    <rect x="16" y="56" width="96" height="8" rx="4" fill="#3cc6b4"/>
+    <rect x="16" y="80" width="40" height="14" rx="7" fill="#3a7bd5"/>
+    <rect x="62" y="80" width="40" height="14" rx="7" fill="#ff8a65"/>
+  </g>
+
+  <!-- 燈泡（信念） -->
+  <g transform="translate(118 58)">
+    <circle cx="36" cy="36" r="46" fill="#ffd25a" opacity=".35"/>
+    <path d="M36 4 a28 28 0 0 1 16 51 v9 h-32 v-9 A28 28 0 0 1 36 4z" fill="url(#c3)" stroke="#1d2a44" stroke-width="4"/>
+    <rect x="22" y="68" width="28" height="7" rx="3" fill="#1d2a44"/>
+    <rect x="25" y="78" width="22" height="6" rx="3" fill="#1d2a44"/>
+    <path d="M28 40 l8 -10 l8 10" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 放大鏡（認知） -->
+  <g transform="translate(470 60)">
+    <circle cx="40" cy="40" r="30" fill="#dff3f7" stroke="#1d2a44" stroke-width="6"/>
+    <rect x="22" y="44" width="8" height="14" rx="2" fill="#3a7bd5"/>
+    <rect x="36" y="34" width="8" height="24" rx="2" fill="#3cc6b4"/>
+    <rect x="50" y="26" width="8" height="32" rx="2" fill="#e2467a"/>
+    <path d="M62 64 L88 90" stroke="#1d2a44" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- 火箭（行動） -->
+  <g transform="translate(598 150) rotate(35)">
+    <path d="M0 -34 C14 -22 14 6 10 20 H-10 C-14 6 -14 -22 0 -34Z" fill="#fffdf8" stroke="#1d2a44" stroke-width="4"/>
+    <circle cx="0" cy="-8" r="6" fill="#3a7bd5" stroke="#1d2a44" stroke-width="3"/>
+    <path d="M-10 8 L-20 22 L-10 20Z M10 8 L20 22 L10 20Z" fill="#e2467a" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-6 22 Q0 44 6 22Z" fill="#f08a24"/>
+  </g>
+
+  <!-- JSON 括號標籤 -->
+  <g transform="translate(40 30)">
+    <rect width="72" height="40" rx="12" fill="#1d2a44"/>
+    <text x="36" y="28" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="22" fill="#ffd25a">{ }</text>
+  </g>
+
+  <!-- 星點 -->
+  <g fill="#e2467a">
+    <path d="M230 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/>
+  </g>
+  <g fill="#3a7bd5"><path d="M440 30 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z"/></g>
+  <g fill="#f08a24"><path d="M210 180 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z"/></g>
+  <circle cx="460" cy="190" r="5" fill="#6d4fd6"/>
+  <circle cx="90" cy="40" r="0" fill="none"/>
+  <circle cx="190" cy="30" r="4" fill="#3cc6b4"/>
+</svg>

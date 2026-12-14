@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="認知">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f1ea"/><stop offset="1" stop-color="#cfe0fb"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="url(#b)"/>
+  <circle cx="48" cy="52" r="12" fill="#fff" opacity=".7"/>
+  <!-- 長條圖 -->
+  <rect x="40" y="112" width="22" height="44" rx="4" fill="#3a7bd5" stroke="#1d2a44" stroke-width="4"/>
+  <rect x="70" y="92" width="22" height="64" rx="4" fill="#3cc6b4" stroke="#1d2a44" stroke-width="4"/>
+  <rect x="100" y="70" width="22" height="86" rx="4" fill="#f5b324" stroke="#1d2a44" stroke-width="4"/>
+  <path d="M30 158 H170" stroke="#1d2a44" stroke-width="5" stroke-linecap="round"/>
+  <!-- 放大鏡 -->
+  <circle cx="128" cy="78" r="32" fill="#ffffff" fill-opacity=".55" stroke="#1d2a44" stroke-width="8"/>
+  <path d="M150 102 L176 128" stroke="#1d2a44" stroke-width="14" stroke-linecap="round"/>
+  <path d="M112 66 a18 18 0 0 1 16 -8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

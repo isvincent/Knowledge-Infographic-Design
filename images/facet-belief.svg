@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="信念">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0c2"/><stop offset="1" stop-color="#ffc2d8"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a65"/><stop offset="1" stop-color="#e2467a"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#f5b324"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="url(#b)"/>
+  <circle cx="160" cy="58" r="10" fill="#fff" opacity=".6"/>
+  <!-- 燈泡 -->
+  <g transform="translate(42 40) scale(.85)">
+    <path d="M42 0 a36 36 0 0 1 20 66 v12 h-40 v-12 A36 36 0 0 1 42 0z" fill="url(#l)" stroke="#1d2a44" stroke-width="5"/>
+    <rect x="24" y="84" width="36" height="8" rx="4" fill="#1d2a44"/>
+    <rect x="28" y="96" width="28" height="8" rx="4" fill="#1d2a44"/>
+    <path d="M30 44 l12 -14 l12 14" fill="none" stroke="#fffdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-10 20 l-12 -6 M-10 46 h-14 M94 20 l12 -6 M42 -10 v-12" stroke="#e2467a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- 愛心 -->
+  <path d="M100 150 C70 128 66 110 78 100 C88 92 98 98 100 106 C102 98 112 92 122 100 C134 110 130 128 100 150Z"
+        fill="url(#h)" stroke="#1d2a44" stroke-width="5" stroke-linejoin="round" transform="translate(36 6)"/>
+</svg>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="system" data-font="normal" data-layout="three">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>知識圖卡 JSON 編輯器</title>
+  <meta name="description" content="視覺化編輯 12 張知識圖卡的 JSON 腳本：標題、內容、逐字稿與 AI 繪圖提示詞。">
+  <meta name="theme-color" content="#1d2a44" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121826" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="圖卡編輯器">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* 先套用已儲存的外觀設定，避免畫面閃爍 */
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('kc-settings') || '{}');
+        var h = document.documentElement;
+        if (s.theme) h.dataset.theme = s.theme;
+        if (s.font) h.dataset.font = s.font;
+        var dark = s.theme === 'dark' || ((!s.theme || s.theme === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
+        h.dataset.themeEff = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#editor" data-i18n="skip">跳到編輯區</a>
+
+  <div class="app" id="app">
+    <!-- ───── 頂部工具列 ───── -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="32" height="32">
+        <div class="brand-text">
+          <strong data-i18n="appName">知識圖卡 JSON 編輯器</strong>
+          <span class="file-name" id="fileName">—</span>
+        </div>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="檔案操作">
+        <button class="btn tb c-sky" id="btnUpload" type="button" title="上傳 JSON">
+          <span class="ico" aria-hidden="true">📂</span><span class="lbl" data-i18n="upload">上傳</span>
+        </button>
+        <button class="btn tb c-violet" id="btnSample" type="button">
+          <span class="ico" aria-hidden="true">📄</span><span class="lbl" data-i18n="loadSample">範本</span>
+        </button>
+        <button class="btn tb c-pink" id="btnNew" type="button">
+          <span class="ico" aria-hidden="true">✨</span><span class="lbl" data-i18n="newFile">新檔</span>
+        </button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="btn icon-only" id="btnUndo" type="button" data-i18n-title="undo" title="復原">↶</button>
+        <button class="btn icon-only" id="btnRedo" type="button" data-i18n-title="redo" title="重做">↷</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="btn primary" id="btnSave" type="button">
+          <span class="ico" aria-hidden="true">💾</span><span class="lbl" data-i18n="save">儲存 JSON</span>
+        </button>
+        <button class="btn icon-only" id="btnSettings" type="button" data-i18n-title="settings" title="顯示與操作設定" aria-haspopup="dialog">⚙️</button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    </header>
+
+    <!-- ───── 工作區 ───── -->
+    <main class="workspace" id="workspace">
+      <!-- 左：導覽 -->
+      <nav class="nav-pane" id="navPane" aria-label="圖卡導覽">
+        <button class="nav-meta" id="navMeta" type="button">
+          <span class="nav-meta-ico" aria-hidden="true">📋</span>
+          <span>
+            <strong data-i18n="projectInfo">專案資訊</strong>
+            <small id="navMetaTitle"></small>
+          </span>
+        </button>
+
+        <div class="nav-head">
+          <span><span aria-hidden="true">🃏</span> <span data-i18n="cards">圖卡</span></span>
+          <span class="badge" id="cardCount">0</span>
+        </div>
+        <div class="timeline" id="timeline" aria-hidden="true"></div>
+        <ol class="card-list" id="cardList"></ol>
+        <button class="btn ghost add-card" id="btnAddCard" type="button">＋ <span data-i18n="addCard">新增圖卡</span></button>
+
+        <div class="stats" id="stats"></div>
+      </nav>
+
+      <!-- 中：編輯 -->
+      <section class="editor-pane" id="editor" tabindex="-1" aria-live="polite"></section>
+
+      <!-- 右：預覽 -->
+      <aside class="preview-pane" id="previewPane">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-tab="card" aria-selected="true"><span aria-hidden="true">🖼️</span> <span data-i18n="tabPreview">圖卡預覽</span></button>
+          <button role="tab" class="tab" data-tab="overview" aria-selected="false"><span aria-hidden="true">🗂️</span> <span data-i18n="tabOverview">總覽</span></button>
+          <button role="tab" class="tab" data-tab="json" aria-selected="false"><span aria-hidden="true">🧾</span> JSON</button>
+        </div>
+        <div class="tab-body" id="tabCard"></div>
+        <div class="tab-body" id="tabOverview" hidden></div>
+        <div class="tab-body" id="tabJson" hidden>
+          <div class="json-tools">
+            <button class="btn small" id="btnCopyJson" type="button" data-i18n="copy">複製</button>
+            <button class="btn small" id="btnEditJson" type="button" data-i18n="editRaw">直接編輯</button>
+            <button class="btn small primary" id="btnApplyJson" type="button" hidden data-i18n="apply">套用</button>
+            <button class="btn small" id="btnCancelJson" type="button" hidden data-i18n="cancel">取消</button>
+          </div>
+          <pre class="json-view" id="jsonView"></pre>
+          <textarea class="json-raw" id="jsonRaw" spellcheck="false" hidden aria-label="JSON"></textarea>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ───── ⚙️ 顯示與操作設定 ───── -->
+  <dialog class="settings" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="settings-inner">
+      <header class="settings-head">
+        <h2 id="settingsTitle">⚙️ <span data-i18n="settings">顯示與操作設定</span></h2>
+        <button class="btn icon-only" value="close" data-i18n-title="close" title="關閉">✕</button>
+      </header>
+      <div class="settings-body" id="settingsBody"></div>
+      <footer class="settings-foot">
+        <button class="btn ghost" type="button" id="btnResetSettings" data-i18n="resetSettings">恢復預設</button>
+        <button class="btn primary" value="close" data-i18n="done">完成</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 確認對話框 -->
+  <dialog class="confirm" id="confirmDialog">
+    <form method="dialog" class="confirm-inner">
+      <p id="confirmMsg"></p>
+      <div class="confirm-actions">
+        <button class="btn" value="cancel" data-i18n="cancel">取消</button>
+        <button class="btn primary" value="ok" id="confirmOk" data-i18n="ok">確定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 下拉選單（共用） -->
+  <div class="combo-menu" id="comboMenu" role="listbox" hidden></div>
+
+  <!-- 拖放提示 -->
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div><span aria-hidden="true">📥</span><p data-i18n="dropHere">放開以載入 JSON 檔</p></div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="assertive"></div>
+
+  <script src="js/sample.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
